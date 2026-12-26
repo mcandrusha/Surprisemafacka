@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Маша, пойдёшь на свидание?</title>
+<meta name="claude:search" content="A playful mobile invitation to a date: a question with Yes and No buttons where No runs away, then picking activities and food from cards, then a romantic final screen. Raspberry background with floating hearts and roses. Similar to a 'will you go out with me' prank page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2b0b25;--bg2:#4a1239;--pink:#ff8fb3;--rose:#ff4f87;--lamp:#ffd36b;--ink:#fff3f7;--mute:#e9bfd0;--card:rgba(255,255,255,.08)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,#5a0a32 0%,#8e1446 55%,#c2185b 100%) fixed;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100dvh}
+h1,h2{font-family:Caveat,cursive;font-weight:700;line-height:1.05;margin:0 0 .3em;color:#fff}
+h1{font-size:clamp(44px,12vw,64px)}
+h2{font-size:clamp(38px,10vw,54px)}
+p{margin:0 0 1em}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 18px calc(env(safe-area-inset-bottom) + 40px);min-height:100dvh;display:flex;flex-direction:column}
+section{display:none;flex:1;flex-direction:column;animation:in .5s ease both}
+section.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;max-height:42vh}
+.flake{position:absolute;bottom:-50px;line-height:1;animation:rise linear infinite}
+@keyframes rise{to{transform:translate3d(var(--dx),-115vh,0) rotate(var(--rt))}}
+.moon{position:absolute;top:7%;right:9%;width:64px;height:64px;border-radius:50%;background:#ffe9b0;box-shadow:0 0 50px 10px rgba(255,211,107,.35)}
+.tag{display:inline-block;align-self:flex-start;font-weight:800;font-size:14px;color:var(--bg);background:var(--lamp);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.lead{color:var(--mute);font-size:18px}
+.ask{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:30vh}
+.btns{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:18px;min-height:90px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.yes{background:var(--rose);color:#fff;font-weight:800;font-size:22px;padding:14px 38px;border-radius:99px;box-shadow:0 8px 28px rgba(255,79,135,.5);transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-origin:left center}
+.no{background:#fff;color:var(--bg);font-weight:800;font-size:18px;padding:12px 26px;border-radius:99px;transition:left .25s ease,top .25s ease,transform .25s ease;touch-action:none;user-select:none;-webkit-user-select:none;white-space:nowrap;z-index:5}
+.no.fly{position:fixed}
+.no.quit{background:var(--rose);color:#fff}
+.quip{min-height:3em;color:var(--lamp);font-weight:600;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.opt{text-align:left;background:var(--card);border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 12px;min-height:96px;display:flex;flex-direction:column;gap:4px;transition:transform .15s,background .2s,border-color .2s}
+.opt b{font-size:17px;line-height:1.2}
+.opt small{font-size:13px;color:var(--mute);line-height:1.3}
+.opt[aria-pressed=true]{background:var(--rose);border-color:#fff;transform:scale(1.02)}
+.opt[aria-pressed=true] small{color:#fff}
+.opt[aria-pressed=true] b::after{content:" ♥"}
+.opt:active{transform:scale(.97)}
+.opt:last-child:nth-child(odd){grid-column:1/-1}
+.next{margin-top:auto;background:var(--lamp);color:var(--bg);font-weight:800;font-size:19px;padding:16px;border-radius:18px;width:100%;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.next:disabled{opacity:.45}
+.hint{text-align:center;font-size:14px;color:var(--mute);margin:10px 0 0;min-height:1.5em}
+.dots{display:flex;gap:6px;margin-bottom:18px}
+.dots i{height:5px;flex:1;border-radius:9px;background:rgba(255,255,255,.18)}
+.dots i.f{background:var(--lamp)}
+.ticket{background:#fff;color:#3a0f2f;border-radius:22px;padding:22px 20px;margin:16px 0;position:relative;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.ticket h3{font-family:Caveat,cursive;font-size:30px;margin:0 0 8px;color:var(--rose)}
+.ticket dl{margin:0}
+.ticket dt{font-weight:800;font-size:13px;color:#9b5a7d;margin-top:10px}
+.ticket dd{margin:2px 0 0;font-size:17px;font-weight:600}
+.stamp{position:absolute;right:14px;top:14px;transform:rotate(12deg);border:3px solid var(--rose);color:var(--rose);font-weight:800;font-size:12px;padding:4px 8px;border-radius:8px;line-height:1.2;text-align:center}
+.big{font-family:Caveat,cursive;font-size:clamp(40px,11vw,58px);line-height:1.05;color:var(--lamp);margin:10px 0}
+.small{font-size:14px;color:var(--mute)}
+.heart{position:fixed;z-index:20;pointer-events:none;color:var(--rose);font-size:26px;animation:pop 1.3s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(var(--r));opacity:0}}
+.beat{display:inline-block;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.flake{display:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div id="snow"></div>
+</div>
+
+<main>
+  <section id="s1" class="on">
+    <div class="ask">
+      <span class="tag">У меня серьёзный вопрос</span>
+      <h1>Маша, пойдёшь со мной на свидание?</h1>
+      <p class="lead">Только ты, я, зимний Львов и столько комплиментов, что ты устанешь краснеть. Отвечай, я уже волнуюсь.</p>
+      <div class="btns">
+        <button class="yes" id="yes">Да</button>
+        <button class="no" id="no">Нет</button>
+      </div>
+      <p class="quip" id="quip" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="s2">
+    <div class="dots"><i class="f"></i><i class="f"></i><i></i></div>
+    <span class="tag">Шаг первый: развлечения</span>
+    <h2>Чем займёмся?</h2>
+    <p class="lead">Выбирай сколько хочешь. Я согласен на всё, кроме скуки.</p>
+    <div class="grid" id="acts"></div>
+    <button class="next" id="toFood" disabled>Дальше, к еде</button>
+    <p class="hint" id="actHint">Выбери хотя бы что-нибудь, а то будем молча стоять на Рынке</p>
+  </section>
+
+  <section id="s3">
+    <div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i></div>
+    <span class="tag">Шаг второй: самый важный</span>
+    <h2>Что будем кушать?</h2>
+    <p class="lead">Выбери что-то одно. Да, это сложно, но я в тебя верю. Остальное попробуем на следующих свиданиях, их будет много.</p>
+    <div class="grid" id="food"></div>
+    <button class="next" id="toEnd" disabled>Готово, бронируем!</button>
+    <p class="hint" id="foodHint">Выбирай, я голодный и терпеливый</p>
+  </section>
+
+  <section id="s4">
+    <span class="tag">Свидание подтверждено</span>
+    <h2>Попалась! Обратной дороги нет</h2>
+    <div class="ticket">
+      <div class="stamp">ОТМЕНЕ<br>НЕ ПОДЛЕЖИТ</div>
+      <h3>Билет на свидание</h3>
+      <dl>
+        <dt>Кто</dt><dd>Ты и я. Этого достаточно</dd>
+        <dt>Чем займёмся</dt><dd id="sumAct"></dd>
+        <dt>Что поедим</dt><dd id="sumFood"></dd>
+        <dt>Дресс-код</dt><dd>Тёплый шарф и та самая улыбка</dd>
+      </dl>
+    </div>
+    <p id="verdict"></p>
+    <p class="big">Считаю часы до завтра. Сбился. Начинаю заново <span class="beat">♥</span></p>
+    <p class="small">Машенька, сделай скриншот и пришли мне. Дальше я всё организую сам, тебе остаётся только быть красивой (с этим ты уже справляешься).</p>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// snow
+if (!reduce) {
+  const s = $('snow');
+  const cols = ['#ff8fb3', '#ff4f87', '#ffc2d4', '#ff6b9a'];
+  s.innerHTML = Array.from({length: 26}, (_, i) => {
+    const rose = i % 4 === 0;
+    const l = Math.random()*100, d = 9 + Math.random()*10, dl = -Math.random()*19, z = rose ? 20 + Math.random()*12 : 12 + Math.random()*16;
+    const st = `left:${l}%;font-size:${z}px;animation-duration:${d}s;animation-delay:${dl}s;--dx:${(Math.random()*80-40).toFixed(0)}px;--rt:${(Math.random()*120-60).toFixed(0)}deg;opacity:${(0.45+Math.random()*0.45).toFixed(2)}`;
+    return rose ? `<span class="flake" style="${st}">🌹</span>` : `<span class="flake" style="${st};color:${cols[i % cols.length]}">♥</span>`;
+  }).join('');
+}
+
+function hearts(x, y, n = 18) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) {
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = '♥';
+    const a = Math.random()*Math.PI*2, r = 80 + Math.random()*160;
+    h.style.left = x + 'px'; h.style.top = y + 'px';
+    h.style.setProperty('--x', Math.cos(a)*r + 'px');
+    h.style.setProperty('--y', Math.sin(a)*r - 60 + 'px');
+    h.style.setProperty('--r', (Math.random()*80 - 40) + 'deg');
+    h.style.fontSize = 16 + Math.random()*22 + 'px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1400);
+  }
+}
+
+function go(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
+  scrollTo(0, 0);
+}
+
+// ---- Yes / No ----
+const yes = $('yes'), no = $('no'), quip = $('quip');
+const noTexts = ['Нет', 'Точно нет?', 'Подумай ещё', 'Машунь, ну ты чего', 'А если с пиццей?', 'А с катком?', 'Я обижусь (нет)', 'Ну последний шанс', 'Ой всё'];
+const quips = [
+  '',
+  'Кнопка «Нет» стесняется и убегает. Видимо, она тоже в тебя влюблена',
+  'Интересный факт: каждое «нет» делает «да» больше. Это физика, не спорь',
+  'Кнопка «Нет» попросила передать, что она здесь вообще случайно',
+  'Я уже прогрел глинтвейн. Он остывает. Думай быстрее',
+  'Кнопка «Нет» ушла пить валерьянку',
+  'Сопротивление бесполезно, но очень мило',
+  'Ты так упорно её ловишь. Может, просто хочешь со мной поиграть?',
+  'Ещё чуть-чуть, и она сдастся',
+];
+let tries = 0, quit = false;
+
+function dodge(e) {
+  if (quit) return;
+  if (e) { e.preventDefault(); e.stopPropagation(); }
+  tries++;
+  if (tries >= noTexts.length) {
+    quit = true;
+    no.classList.remove('fly');
+    no.style.cssText = '';
+    no.classList.add('quit');
+    no.textContent = 'Ладно, тоже да';
+    quip.textContent = 'Кнопка «Нет» уволилась по собственному желанию. Остались только «Да». Какая неожиданность';
+    return;
+  }
+  no.textContent = noTexts[tries];
+  quip.textContent = quips[tries];
+  yes.style.transform = `scale(${Math.min(1 + tries*0.13, 1.9)})`;
+  const sc = Math.max(1 - tries*0.08, 0.5);
+  const r = no.getBoundingClientRect();
+  const bw = r.width, bh = r.height;
+  const W = innerWidth, H = innerHeight;
+  const yr = yes.getBoundingClientRect();
+  let x, y, k = 0;
+  do {
+    x = 12 + Math.random()*Math.max(W - bw - 24, 1);
+    y = 70 + Math.random()*Math.max(H - bh - 160, 1);
+    k++;
+  } while (k < 40 && (
+    (x < yr.right + 20 && x + bw > yr.left - 20 && y < yr.bottom + 20 && y + bh > yr.top - 20) ||
+    Math.hypot(x - r.left, y - r.top) < 120));
+  no.classList.add('fly');
+  no.style.left = x + 'px';
+  no.style.top = y + 'px';
+  no.style.transform = `scale(${sc}) rotate(${(Math.random()*24 - 12).toFixed(0)}deg)`;
+}
+
+no.addEventListener('pointerdown', e => { if (!quit) dodge(e); });
+no.addEventListener('pointerenter', e => { if (!quit && e.pointerType === 'mouse') dodge(e); });
+no.addEventListener('touchstart', e => { if (!quit) e.preventDefault(); }, {passive: false});
+no.addEventListener('keydown', e => { if (!quit && (e.key === 'Enter' || e.key === ' ')) dodge(e); });
+no.addEventListener('click', e => {
+  if (!quit) { e.preventDefault(); return; }
+  sayYes(e);
+});
+
+function sayYes(e) {
+  const r = (e && e.currentTarget || yes).getBoundingClientRect();
+  hearts(r.left + r.width/2, r.top + r.height/2, 30);
+  no.style.display = 'none';
+  setTimeout(() => go('s2'), reduce ? 0 : 700);
+}
+yes.addEventListener('click', sayYes);
+
+// ---- choices ----
+const acts = [
+  ['Каток', 'Буду падать специально, чтобы ты меня ловила. Или наоборот, я не гордый'],
+  ['Лепка из глины', 'Слепим одну кружку на двоих. Кривую, зато нашу'],
+  ['Кино', 'Последний ряд. Про что был фильм, расскажем друг другу потом'],
+  ['Караоке', 'Поём дуэтом так, что бармен попросит автограф. Микрофон, чур, мой'],
+  ['Квест-комната', 'Час взаперти вдвоём. Искать выход не обязательно'],
+  ['Нарисовать картину вдвоём', 'Ты рисуешь меня, я тебя. Чей портрет смешнее, тот платит за десерт'],
+  ['Свечи или духи своими руками', 'Сделаем аромат, от которого ты будешь думать обо мне'],
+  ['VR-клуб', 'Отбиваемся от зомби плечом к плечу. Если что, я спасаю тебя первой'],
+  ['Рождественская ярмарка', 'Глинтвейн греет руки. Остальное беру на себя'],
+  ['Гулять по ночному Львову', 'Фонари, брусчатка и тёмный дворик на каждом углу. Я их все знаю'],
+  ['Тир', 'Покажешь, как метко стреляешь. В моё сердце ты уже попала']
+];
+const food = [
+  ['Пицца', 'Горячая, с сыром и вся для тебя. Совсем как я'],
+  ['Паста', 'Карбонара, бокал вина и итальянские комплименты с моим акцентом'],
+  ['Суши и роллы', 'Ты учишь меня держать палочки, а я делаю вид, что не умею'],
+  ['Азиатская кухня', 'Острое для разогрева. Дальше по ситуации'],
+  ['Романтический ужин', 'Свечи, вино и я, который весь вечер не может отвести глаз'],
+  ['Ужин с видом на Львов', 'Вид на город шикарный, но смотреть я всё равно буду на тебя'],
+  ['Бургеры', 'Сочные, огромные, едим руками. Салфетки беру на себя'],
+  ['Стейк', 'Прожарка на твой вкус. Моя прожарка от тебя уже давно well done'],
+  ['Корейское барбекю', 'Гриль прямо на столе. Жарко будет не только от него'],
+  ['Кофе и десерты', 'Десерт обязателен. Второй десерт — это я'],
+  ['Удиви меня', 'Доверяешь мне? Правильно делаешь']
+];
+
+function makeGrid(el, list, btn, hint, hints, single) {
+  el.innerHTML = list.map(([t, s], i) =>
+    `<button class="opt" aria-pressed="false" data-i="${i}"><b>${t}</b><small>${s}</small></button>`).join('');
+  const update = () => {
+    const n = el.querySelectorAll('[aria-pressed=true]').length;
+    btn.disabled = n === 0;
+    hint.textContent = n === 0 ? hints[0] : n >= list.length - 1 ? hints[3] : n >= 4 ? hints[2] : hints[1];
+  };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.opt');
+    if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    if (single) el.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', on);
+    if (on) { const r = b.getBoundingClientRect(); hearts(r.left + r.width/2, r.top + r.height/2, 6); }
+    update();
+  });
+}
+const picked = (el, list) => [...el.querySelectorAll('[aria-pressed=true]')].map(b => list[b.dataset.i][0]);
+
+makeGrid($('acts'), acts, $('toFood'), $('actHint'), [
+  'Выбери хотя бы что-нибудь, а то будем молча стоять на Рынке',
+  'Отличный выбор. Можно ещё, если хочется',
+  'Ого, кажется, свидание будет на несколько дней. Я только за',
+  'Ты выбрала почти всё. Беру отпуск',
+]);
+makeGrid($('food'), food, $('toEnd'), $('foodHint'), [
+  'Выбирай, я голодный и терпеливый',
+  'Отличный вкус. Передумаешь — просто нажми на другое',
+  '', '',
+], true);
+
+$('toFood').addEventListener('click', () => go('s3'));
+$('toEnd').addEventListener('click', e => {
+  const a = picked($('acts'), acts), f = picked($('food'), food);
+  $('sumAct').textContent = a.join(', ');
+  $('sumFood').textContent = f.join(', ');
+  const total = a.length + f.length;
+  $('verdict').textContent = total >= 8
+    ? 'Программа такая насыщенная, что одного дня может не хватить. Значит, будет второе свидание. Хитро, Маша, очень хитро.'
+    : total >= 4
+    ? 'Идеальный план. Я бы лучше не придумал, а я вообще-то старался.'
+    : 'Самое красивое во Львове будет идти рядом со мной.';
+  go('s4');
+  setTimeout(() => hearts(innerWidth/2, innerHeight/3, 40), 300);
+});
+}
+</script>
+</body>
+</html>
